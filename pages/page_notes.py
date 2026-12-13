@@ -40,30 +40,42 @@ class PageNotes:
     def moyenne(self):
         return self.driver.find_element(*self.MOYENNE).text
 
-    # ------------------------------------------------------------------
-    # À COMPLÉTER (exercice 2)
-    # ------------------------------------------------------------------
     def mention(self):
         """Renvoie le texte de la mention affichée."""
-        raise NotImplementedError("À compléter")
+        return self.driver.find_element(*self.MENTION).text
 
     def decision(self):
         """Renvoie le texte de la décision (« UE validée » ou « UE non validée »)."""
-        raise NotImplementedError("À compléter")
+
+        return self.driver.find_element(*self.DECISION).text
 
     def message_erreur(self):
         """Renvoie le message d'erreur affiché sous le formulaire de saisie."""
-        raise NotImplementedError("À compléter")
+
+        return self.driver.find_element(*self.MESSAGE).text
 
     def lignes(self):
         """Renvoie la liste des EC du tableau, sous forme de dictionnaires
         {"nom": ..., "coef": ..., "note": ...} (textes affichés)."""
-        raise NotImplementedError("À compléter")
+
+        resultat = []
+        for ligne in self.driver.find_elements(*self.LIGNES):
+            resultat.append({
+                "nom": ligne.find_element(By.CLASS_NAME, "nom").text,
+                "coef": ligne.find_element(By.CLASS_NAME, "coef").text,
+                "note": ligne.find_element(By.CLASS_NAME, "note").text,
+            })
+        return resultat
 
     def supprimer_ec(self, nom):
         """Clique sur le bouton « Supprimer » de la ligne de l'EC `nom`."""
-        raise NotImplementedError("À compléter")
+
+        for ligne in self.driver.find_elements(*self.LIGNES):
+            if ligne.find_element(By.CLASS_NAME, "nom").text == nom:
+                ligne.find_element(By.CLASS_NAME, "supprimer").click()
+                break
 
     def se_deconnecter(self):
         """Clique sur « Se déconnecter »."""
-        raise NotImplementedError("À compléter")
+
+        self.driver.find_element(*self.BOUTON_DECONNEXION).click()
