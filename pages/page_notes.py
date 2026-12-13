@@ -81,5 +81,5 @@ class PageNotes:
 
     def se_deconnecter(self):
         """Clique sur « Se déconnecter »."""
-        
+
         self.driver.find_element(*self.BOUTON_DECONNEXION).click()
