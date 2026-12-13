@@ -3,7 +3,7 @@
 Les interactions avec le navigateur restent dans les Page Objects ; ces étapes
 se limitent à décrire les actions et observations du métier.
 """
-from behave import given, then, when
+from behave import given, then
 
 from pages.page_connexion import PageConnexion
 from pages.page_notes import PageNotes
@@ -25,11 +25,6 @@ def etape_ajouter_plusieurs_ec(context):
         context.page_notes.ajouter_ec(
             ligne["nom"], ligne["coefficient"], ligne["note"]
         )
-
-
-@when('j\'ajoute l\'EC "{nom}" avec le coefficient "{coefficient}" et la note "{note}"')
-def etape_ajouter_un_ec(context, nom, coefficient, note):
-    context.page_notes.ajouter_ec(nom, coefficient, note)
 
 
 @when('je supprime l\'EC "{nom}"')

@@ -79,3 +79,7 @@ class PageNotes:
         """Clique sur « Se déconnecter »."""
 
         self.driver.find_element(*self.BOUTON_DECONNEXION).click()
+
+
+    def contient_texte(self, texte):
+        return texte in self.driver.find_element(By.TAG_NAME, "body").text
