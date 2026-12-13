@@ -40,12 +40,8 @@ class PageNotes:
     def moyenne(self):
         return self.driver.find_element(*self.MOYENNE).text
 
-    # ------------------------------------------------------------------
-    # À COMPLÉTER (exercice 2)
-    # ------------------------------------------------------------------
     def mention(self):
         """Renvoie le texte de la mention affichée."""
-        
         return self.driver.find_element(*self.MENTION).text
 
     def decision(self):
@@ -76,7 +72,7 @@ class PageNotes:
 
         for ligne in self.driver.find_elements(*self.LIGNES):
             if ligne.find_element(By.CLASS_NAME, "nom").text == nom:
-                ligne.find_element(By.CLASS_NAME, "btn-supprimer").click()
+                ligne.find_element(By.CLASS_NAME, "supprimer").click()
                 break
 
     def se_deconnecter(self):
