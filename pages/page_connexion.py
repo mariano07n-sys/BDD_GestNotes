@@ -47,3 +47,6 @@ class PageConnexion:
 
     def bouton_connexion_actif(self):
         return self.driver.find_element(*self.BOUTON_CONNEXION).is_enabled()
+
+    def contient_texte(self, texte):
+        return texte in self.driver.find_element(By.TAG_NAME, "body").text

@@ -1,0 +1,211 @@
+Fonctionnalité: Connexion d'un enseignant
+  Contexte: 
+
+  Scénario: Connexion réussie avec des identifiants valides
+    Étant donné que je suis sur la page de connexion ... passed in 0.101s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.203s
+    Alors la page de saisie des notes est affichée ... passed in 0.033s
+    Et je vois "Connecté : prof@univ.edu" ... passed in 0.042s
+
+  Scénario: Mot de passe incorrect
+    Étant donné que je suis sur la page de connexion ... passed in 0.074s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "faux" ... passed in 0.145s
+    Alors le message de connexion est "Identifiants incorrects" ... passed in 0.012s
+
+  Plan du scénario: Champs obligatoires -- @1.1 
+    Étant donné que je suis sur la page de connexion ... passed in 0.092s
+    Quand je me connecte avec l'e-mail "" et le mot de passe "Prof2026!" ... passed in 0.153s
+    Alors le message de connexion est "Veuillez remplir tous les champs" ... passed in 0.037s
+
+  Plan du scénario: Champs obligatoires -- @1.2 
+    Étant donné que je suis sur la page de connexion ... passed in 0.090s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "" ... passed in 0.157s
+    Alors le message de connexion est "Veuillez remplir tous les champs" ... passed in 0.018s
+
+  Plan du scénario: Champs obligatoires -- @1.3 
+    Étant donné que je suis sur la page de connexion ... passed in 0.090s
+    Quand je me connecte avec l'e-mail "" et le mot de passe "" ... passed in 0.150s
+    Alors le message de connexion est "Veuillez remplir tous les champs" ... passed in 0.019s
+
+  Scénario: Blocage après 3 échecs consécutifs
+    Étant donné que je suis sur la page de connexion ... passed in 0.079s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "faux1" ... passed in 0.138s
+    Et je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "faux2" ... passed in 0.172s
+    Et je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "faux3" ... passed in 0.132s
+    Alors le message de connexion est "Compte bloqué pendant 15 minutes" ... failed in 0.023s
+ASSERT FAILED: Message attendu : 'Compte bloqué pendant 15 minutes', affiché : 'Identifiants incorrects'
+
+  Scénario: Deux échecs suivis d'une connexion réussie ne bloquent pas le compte
+    Étant donné que je suis sur la page de connexion ... passed in 0.080s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "faux1" ... passed in 0.150s
+    Et je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "faux2" ... passed in 0.195s
+    Et je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.129s
+    Alors la page de saisie des notes est affichée ... passed in 0.010s
+
+  Scénario: Déconnexion après connexion
+    Étant donné que je suis sur la page de connexion ... passed in 0.085s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.149s
+    Et je me déconnecte ... passed in 0.094s
+    Alors la page de connexion est affichée ... passed in 0.002s
+
+Fonctionnalité: Résultats d'une UE
+  Contexte: 
+
+  Scénario: Calculer la moyenne pondérée de trois EC
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.230s
+    Quand j'ajoute les EC suivants : ... passed in 0.537s
+      | nom           | coefficient | note |
+      | Analyse       | 3           | 14   |
+      | Algèbre       | 2           | 10   |
+      | Programmation | 1           | 12   |
+    Alors la moyenne affichée est "12,33" ... passed in 0.013s
+    Et la mention affichée est "Assez bien" ... passed in 0.011s
+    Et la décision affichée est "UE validée" ... passed in 0.010s
+
+  Plan du scénario: Attribuer la mention correspondant à chaque valeur limite -- @1.1 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.235s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "1" et la note "9.99" ... passed in 0.225s
+    Alors la moyenne affichée est "9,99" ... passed in 0.015s
+    Et la mention affichée est "Ajourné" ... passed in 0.012s
+
+  Plan du scénario: Attribuer la mention correspondant à chaque valeur limite -- @1.2 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.220s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "1" et la note "10" ... passed in 0.246s
+    Alors la moyenne affichée est "10,00" ... passed in 0.014s
+    Et la mention affichée est "Passable" ... passed in 0.011s
+
+  Plan du scénario: Attribuer la mention correspondant à chaque valeur limite -- @1.3 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.238s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "1" et la note "11.99" ... passed in 0.230s
+    Alors la moyenne affichée est "11,99" ... passed in 0.013s
+    Et la mention affichée est "Passable" ... passed in 0.013s
+
+  Plan du scénario: Attribuer la mention correspondant à chaque valeur limite -- @1.4 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.236s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "1" et la note "12" ... passed in 0.228s
+    Alors la moyenne affichée est "12,00" ... passed in 0.018s
+    Et la mention affichée est "Assez bien" ... passed in 0.017s
+
+  Plan du scénario: Attribuer la mention correspondant à chaque valeur limite -- @1.5 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.226s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "1" et la note "13.99" ... passed in 0.263s
+    Alors la moyenne affichée est "13,99" ... passed in 0.013s
+    Et la mention affichée est "Assez bien" ... passed in 0.011s
+
+  Plan du scénario: Attribuer la mention correspondant à chaque valeur limite -- @1.6 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.288s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "1" et la note "14" ... passed in 0.200s
+    Alors la moyenne affichée est "14,00" ... passed in 0.010s
+    Et la mention affichée est "Bien" ... failed in 0.022s
+ASSERT FAILED: Mention attendue : 'Bien', mention affichée : 'Assez bien'
+
+  Plan du scénario: Attribuer la mention correspondant à chaque valeur limite -- @1.7 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.223s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "1" et la note "15.99" ... passed in 0.237s
+    Alors la moyenne affichée est "15,99" ... passed in 0.016s
+    Et la mention affichée est "Bien" ... passed in 0.013s
+
+  Plan du scénario: Attribuer la mention correspondant à chaque valeur limite -- @1.8 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.238s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "1" et la note "16" ... passed in 0.239s
+    Alors la moyenne affichée est "16,00" ... passed in 0.024s
+    Et la mention affichée est "Très bien" ... passed in 0.011s
+
+  Plan du scénario: Prendre en compte une note éliminatoire -- @1.1 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.252s
+    Quand j'ajoute les EC suivants : ... passed in 0.405s
+      | nom       | coefficient | note |
+      | EC faible | 1           | 4    |
+      | EC fort   | 1           | 16   |
+    Alors la moyenne affichée est "10,00" ... passed in 0.017s
+    Et la décision affichée est "UE non validée" ... passed in 0.012s
+
+  Plan du scénario: Prendre en compte une note éliminatoire -- @1.2 
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.240s
+    Quand j'ajoute les EC suivants : ... passed in 0.449s
+      | nom       | coefficient | note |
+      | EC faible | 1           | 5    |
+      | EC fort   | 1           | 15   |
+    Alors la moyenne affichée est "10,00" ... passed in 0.015s
+    Et la décision affichée est "UE validée" ... passed in 0.010s
+
+  Scénario: Mettre à jour le tableau et les résultats après la suppression d'un EC
+    Étant donné que je suis connecté en tant qu'enseignant ... passed in 0.310s
+    Quand j'ajoute les EC suivants : ... passed in 0.335s
+      | nom     | coefficient | note |
+      | Analyse | 1           | 8    |
+      | Algèbre | 1           | 16   |
+    Et je supprime l'EC "Analyse" ... passed in 0.060s
+    Alors le tableau contient uniquement les EC suivants : ... passed in 0.035s
+      | nom     | coefficient | note |
+      | Algèbre | 1           | 16   |
+    Et la moyenne affichée est "16,00" ... failed in 0.020s
+ASSERT FAILED: Moyenne attendue : '16,00', moyenne affichée : '12,00'
+
+Fonctionnalité: Saisie des éléments constitutifs d'une UE
+  Contexte: 
+
+  Plan du scénario: Ajouter un EC avec une note décimale -- @1.1 
+    Étant donné que je suis sur la page de connexion ... passed in 0.083s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.165s
+    Alors la page de saisie des notes est affichée ... passed in 0.060s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "3" et la note "14,5" ... passed in 0.224s
+    Alors le tableau contient l'EC "Analyse" avec le coefficient "3" et la note "14,5" ... failed in 0.041s
+ASSERT FAILED: L'EC attendu n'a pas été trouvé : {'nom': 'Analyse', 'coef': '3', 'note': '14,5'}
+
+  Plan du scénario: Ajouter un EC avec une note décimale -- @1.2 
+    Étant donné que je suis sur la page de connexion ... passed in 0.083s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.147s
+    Alors la page de saisie des notes est affichée ... passed in 0.044s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "3" et la note "14.5" ... passed in 0.221s
+    Alors le tableau contient l'EC "Analyse" avec le coefficient "3" et la note "14,5" ... passed in 0.045s
+    Et le message d'erreur est vide ... passed in 0.011s
+
+  Scénario: Refuser un EC sans nom
+    Étant donné que je suis sur la page de connexion ... passed in 0.091s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.165s
+    Alors la page de saisie des notes est affichée ... passed in 0.068s
+    Quand j'ajoute un EC sans nom avec le coefficient "0" et la note "-1" ... passed in 0.185s
+    Alors je vois le message d'erreur "Le nom de l'EC est obligatoire" ... passed in 0.014s
+    Et le tableau ne contient aucun EC ... passed in 2.045s
+
+  Plan du scénario: Refuser un EC lorsque les validations échouent -- @1.1 
+    Étant donné que je suis sur la page de connexion ... passed in 0.089s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.151s
+    Alors la page de saisie des notes est affichée ... passed in 0.010s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "0" et la note "-1" ... passed in 0.227s
+    Alors je vois le message d'erreur "Coefficient invalide" ... passed in 0.020s
+    Et le tableau ne contient aucun EC ... passed in 2.044s
+
+  Plan du scénario: Refuser un EC lorsque les validations échouent -- @1.2 
+    Étant donné que je suis sur la page de connexion ... passed in 0.078s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.151s
+    Alors la page de saisie des notes est affichée ... passed in 0.081s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "3" et la note "-1" ... passed in 0.182s
+    Alors je vois le message d'erreur "Note invalide" ... passed in 0.017s
+    Et le tableau ne contient aucun EC ... passed in 2.027s
+
+  Plan du scénario: Refuser un coefficient hors limites ou non entier -- @1.1 
+    Étant donné que je suis sur la page de connexion ... passed in 0.072s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.140s
+    Alors la page de saisie des notes est affichée ... passed in 0.010s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "0" et la note "12" ... passed in 0.238s
+    Alors je vois le message d'erreur "Coefficient invalide" ... passed in 0.015s
+    Et le tableau ne contient aucun EC ... passed in 2.026s
+
+  Plan du scénario: Refuser un coefficient hors limites ou non entier -- @1.2 
+    Étant donné que je suis sur la page de connexion ... passed in 0.086s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.162s
+    Alors la page de saisie des notes est affichée ... passed in 0.078s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "11" et la note "12" ... passed in 0.189s
+    Alors je vois le message d'erreur "Coefficient invalide" ... passed in 0.014s
+    Et le tableau ne contient aucun EC ... passed in 2.045s
+
+  Plan du scénario: Refuser un coefficient hors limites ou non entier -- @1.3 
+    Étant donné que je suis sur la page de connexion ... passed in 0.089s
+    Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!" ... passed in 0.229s
+    Alors la page de saisie des notes est affichée ... passed in 0.012s
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "1,5" et la note "12" ... passed in 0.193s
+    Alors je vois le message d'erreur "Coefficient invalide" ... passed in 0.014s
+    Et le tableau ne contient aucun EC ... passed in 2.055s
+
