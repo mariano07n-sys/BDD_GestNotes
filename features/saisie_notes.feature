@@ -9,6 +9,12 @@ Fonctionnalité: Saisie des éléments constitutifs d'une UE
     Quand je me connecte avec l'e-mail "prof@univ.edu" et le mot de passe "Prof2026!"
     Alors la page de saisie des notes est affichée
 
+  Scénario: État initial sans EC
+    Alors le tableau ne contient aucun EC
+    Et la moyenne affichée est "—"
+    Et la mention affichée est "—"
+    Et la décision affichée est "—"
+
   Plan du scénario: Ajouter un EC avec une note décimale
     Quand j'ajoute l'EC "Analyse" avec le coefficient "3" et la note "<note>"
     Alors le tableau contient l'EC "Analyse" avec le coefficient "3" et la note "<note_affichée>"
@@ -20,21 +26,24 @@ Fonctionnalité: Saisie des éléments constitutifs d'une UE
       | 14.5  | 14,5          |
 
   Scénario: Refuser un EC sans nom
-    Quand j'ajoute un EC sans nom avec le coefficient "0" et la note "-1"
+    Quand j'ajoute un EC sans nom avec le coefficient "1" et la note "12"
     Alors je vois le message d'erreur "Le nom de l'EC est obligatoire"
     Et le tableau ne contient aucun EC
 
-  Plan du scénario: Refuser un EC lorsque les validations échouent
-    Quand j'ajoute l'EC "Analyse" avec le coefficient "<coefficient>" et la note "<note>"
-    Alors je vois le message d'erreur "<message>"
+  Plan du scénario: Refuser une note invalide
+    Quand j'ajoute l'EC "Analyse" avec le coefficient "2" et la note "<note>"
+    Alors je vois le message d'erreur "Note invalide"
     Et le tableau ne contient aucun EC
 
     Exemples:
-      | coefficient | note | message              |
-      | 0           | -1   | Coefficient invalide |
-      | 3           | -1   | Note invalide        |
+      | note  |
+      | -0.1  |
+      | 20.1  |
+      | abc   |
+      | 12abc |
+      | 14a5  |
 
-  Plan du scénario: Refuser un coefficient hors limites ou non entier
+  Plan du scénario: Refuser un coefficient invalide
     Quand j'ajoute l'EC "Analyse" avec le coefficient "<coefficient>" et la note "12"
     Alors je vois le message d'erreur "Coefficient invalide"
     Et le tableau ne contient aucun EC
@@ -44,3 +53,4 @@ Fonctionnalité: Saisie des éléments constitutifs d'une UE
       | 0           |
       | 11          |
       | 1,5         |
+      | abc         |
