@@ -9,10 +9,10 @@ Fonctionnalité: Résultats d'une UE
 
   Scénario: Calculer la moyenne pondérée de trois EC
     Quand j'ajoute les EC suivants :
-      | nom       | coefficient | note |
-      | Analyse   | 3           | 14   |
-      | Algèbre   | 2           | 10   |
-      | Programmation | 1       | 12   |
+      | nom           | coefficient | note |
+      | Analyse       | 3           | 14   |
+      | Algèbre       | 2           | 10   |
+      | Programmation | 1           | 12   |
     Alors la moyenne affichée est "12,33"
     Et la mention affichée est "Assez bien"
     Et la décision affichée est "UE validée"
@@ -24,6 +24,8 @@ Fonctionnalité: Résultats d'une UE
 
     Exemples:
       | note  | moyenne | mention     |
+      | 0     | 0,00    | Ajourné     |
+      | 9     | 9,00    | Ajourné     |
       | 9.99  | 9,99    | Ajourné     |
       | 10    | 10,00   | Passable    |
       | 11.99 | 11,99   | Passable    |
@@ -32,10 +34,11 @@ Fonctionnalité: Résultats d'une UE
       | 14    | 14,00   | Bien        |
       | 15.99 | 15,99   | Bien        |
       | 16    | 16,00   | Très bien   |
+      | 20    | 20,00   | Très bien   |
 
   Plan du scénario: Prendre en compte une note éliminatoire
     Quand j'ajoute les EC suivants :
-      | nom       | coefficient | note         |
+      | nom       | coefficient | note          |
       | EC faible | 1           | <note_faible> |
       | EC fort   | 1           | <note_forte>  |
     Alors la moyenne affichée est "10,00"
